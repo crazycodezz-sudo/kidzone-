@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Student Dashboard
+
+{% endblock %}
+
+{% block content %}
+
+<h1 class="text-center mb-4">
+
+🎓 Student Dashboard
+
+</h1>
+
+<h3 class="text-center">
+
+Welcome {{ request.user.username }}
+
+</h3>
+
+<br>
+
+<div class="row">
+
+<div class="col-md-3">
+
+<div class="card text-center">
+
+<div class="card-body">
+
+<h1>📚</h1>
+
+<h3>{{ total_quizzes }}</h3>
+
+<p>Quizzes Completed</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card text-center">
+
+<div class="card-body">
+
+<h1>🏆</h1>
+
+<h3>{{ average }}%</h3>
+
+<p>Average Score</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card text-center">
+
+<div class="card-body">
+
+<h1>⭐</h1>
+
+<h3>{{ total_quizzes }}</h3>
+
+<p>Stars Earned</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card text-center">
+
+<div class="card-body">
+
+<h1>❤️</h1>
+
+<h3>7</h3>
+
+<p>Learning Streak</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<div class="card-body">
+
+<h3>
+
+📈 Learning Progress
+
+</h3>
+
+<div class="progress" style="height:30px;">
+
+<div
+class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+style="width:{{ progress }}%;">
+
+{{ progress }}%
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<div class="card-body">
+
+<h3>
+
+🏅 Achievement Badges
+
+</h3>
+
+{% if total_quizzes >= 1 %}
+
+<span class="badge bg-success fs-5">
+
+⭐ First Quiz
+
+</span>
+
+{% endif %}
+
+{% if total_quizzes >= 5 %}
+
+<span class="badge bg-primary fs-5">
+
+📚 Quiz Explorer
+
+</span>
+
+{% endif %}
+
+{% if average >= 80 %}
+
+<span class="badge bg-warning text-dark fs-5">
+
+🏆 Excellent Learner
+
+</span>
+
+{% endif %}
+
+{% if average == 100 %}
+
+<span class="badge bg-danger fs-5">
+
+👑 Perfect Score
+
+</span>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<div class="card-body">
+
+<h3>
+
+🤖 AI Learning Buddy
+
+</h3>
+
+{% if average >= 80 %}
+
+<div class="alert alert-success">
+
+🎉 Amazing work! Keep learning. You're doing fantastic!
+
+</div>
+
+{% else %}
+
+<div class="alert alert-info">
+
+😊 Keep practicing! Every lesson makes you stronger.
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<div class="card-body">
+
+<h3>
+
+📝 Recent Quiz Results
+
+</h3>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Quiz</th>
+
+<th>Score</th>
+
+<th>Date</th>
+
+</tr>
+
+{% for result in results %}
+
+<tr>
+
+<td>{{ result.quiz.title }}</td>
+
+<td>{{ result.score }}</td>
+
+<td>{{ result.completed_at }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="3">
+
+No quiz results yet.
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}

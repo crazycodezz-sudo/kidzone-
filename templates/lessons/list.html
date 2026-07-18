@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<h2>📚 Available Lessons</h2>
+
+<hr>
+
+{% for lesson in lessons %}
+
+<div class="card mb-3 shadow">
+
+<div class="card-body">
+
+<h3>{{ lesson.title }}</h3>
+
+<p>{{ lesson.description }}</p>
+
+<p>
+
+<strong>Teacher:</strong>
+
+{{ lesson.teacher.username }}
+
+</p>
+
+{% if lesson.content %}
+
+<p>
+
+{{ lesson.content }}
+
+</p>
+
+{% endif %}
+
+{% if lesson.file %}
+
+<a
+href="{{ lesson.file.url }}"
+class="btn btn-primary">
+
+Open Lesson File
+
+</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="alert alert-info">
+
+No lessons available.
+
+</div>
+
+{% endfor %}
+
+<a
+href="/lessons/"
+class="btn btn-secondary">
+
+Back
+
+</a>
+
+</div>
+
+{% endblock %}

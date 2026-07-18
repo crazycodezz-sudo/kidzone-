@@ -1,0 +1,33 @@
+body.dark-mode{
+    background:#222;
+    color:white;
+}
+
+body.dark-mode a{
+    color:#66ccff;
+}
+
+body.large-text{
+    font-size:22px;
+}
+
+body.high-contrast{
+    background:black;
+    color:yellow;
+}
+
+body.high-contrast a{
+    color:cyan;
+}
+
+.accessibility-buttons{
+    position:fixed;
+    top:10px;
+    right:10px;
+}
+
+.accessibility-buttons button{
+    margin:5px;
+    padding:10px;
+    cursor:pointer;
+}

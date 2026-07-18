@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5" style="max-width:550px;">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h2 class="text-center mb-4">
+
+                Create Account
+
+            </h2>
+
+            {% if error %}
+
+                <div class="alert alert-danger">
+
+                    {{ error }}
+
+                </div>
+
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+
+                    <label>Username</label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Role</label>
+
+                    <select
+                        name="role"
+                        class="form-select">
+
+                        <option value="STUDENT">
+
+                            Student
+
+                        </option>
+
+                        <option value="TEACHER">
+
+                            Teacher
+
+                        </option>
+
+                        <option value="PARENT">
+
+                            Parent
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button
+                    class="btn btn-primary w-100">
+
+                    Register
+
+                </button>
+
+            </form>
+
+            <hr>
+
+            <div class="text-center">
+
+                <a href="/accounts/login/">
+
+                    Already have an account? Login
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Parent Dashboard
+
+{% endblock %}
+
+{% block content %}
+
+<h1 class="text-center mb-4">
+
+👨‍👩‍👧 Parent Dashboard
+
+</h1>
+
+<h4 class="text-center">
+
+Welcome {{ request.user.username }}
+
+</h4>
+
+<br>
+
+<div class="row">
+
+<div class="col-md-3">
+
+<div class="card text-center">
+
+<div class="card-body">
+
+<h1>📚</h1>
+
+<h2>{{ results|length }}</h2>
+
+<p>Total Quizzes</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card text-center">
+
+<div class="card-body">
+
+<h1>🏆</h1>
+
+<h2>
+
+{% if results %}
+
+Good
+
+{% else %}
+
+--
+
+{% endif %}
+
+</h2>
+
+<p>Performance</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card text-center">
+
+<div class="card-body">
+
+<h1>⭐</h1>
+
+<h2>{{ results|length }}</h2>
+
+<p>Achievements</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card text-center">
+
+<div class="card-body">
+
+<h1>❤️</h1>
+
+<h2>Excellent</h2>
+
+<p>Participation</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<div class="card-body">
+
+<h3>
+
+📊 Child Progress
+
+</h3>
+
+<table class="table table-bordered table-striped">
+
+<thead>
+
+<tr>
+
+<th>Quiz</th>
+
+<th>Score</th>
+
+<th>Date</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for result in results %}
+
+<tr>
+
+<td>{{ result.quiz.title }}</td>
+
+<td>
+
+{% if result.score >= 80 %}
+
+<span class="badge bg-success">
+
+{{ result.score }}
+
+</span>
+
+{% elif result.score >= 50 %}
+
+<span class="badge bg-warning text-dark">
+
+{{ result.score }}
+
+</span>
+
+{% else %}
+
+<span class="badge bg-danger">
+
+{{ result.score }}
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>{{ result.completed_at }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="3">
+
+No quiz results available.
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<div class="card-body">
+
+<h3>
+
+🤖 AI Parent Assistant
+
+</h3>
+
+<div class="alert alert-info">
+
+💡 Encourage your child to complete lessons before attempting quizzes.
+
+</div>
+
+<div class="alert alert-success">
+
+🌟 Celebrate every achievement to build confidence and motivation.
+
+</div>
+
+<div class="alert alert-warning">
+
+📚 Spend a few minutes reviewing completed lessons together each day.
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<div class="card-body text-center">
+
+<h2>
+
+🏅 Child Achievement
+
+</h2>
+
+<h1 style="font-size:70px;">
+
+🌟🏆🎖️
+
+</h1>
+
+<p>
+
+Children unlock more badges as they complete quizzes and improve their scores.
+
+</p>
+
+</div>
+
+</div>
+
+{% endblock %}

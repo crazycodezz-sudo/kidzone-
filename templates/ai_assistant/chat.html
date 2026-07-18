@@ -1,0 +1,553 @@
+{% extends "base.html" %}
+
+{% block title %}
+KidZone AI Buddy
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-xl-10 col-lg-11">
+
+            <!-- Header -->
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+                <div class="card-body text-center bg-success text-white p-5">
+
+                    <h1 class="fw-bold display-5">
+
+                        🤖 KidZone Smart Learning Buddy
+
+                    </h1>
+
+                    <p class="lead mb-0">
+
+                        Ask me Maths, Science, English,
+                        Computers and General Knowledge questions.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Suggestions -->
+
+            <div class="card shadow-sm rounded-4 mt-4">
+
+                <div class="card-body">
+
+                    <h4 class="mb-3">
+
+                        🌟 Popular Questions
+
+                    </h4>
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <button
+                            class="btn btn-outline-success suggestion">
+
+                            25 + 18
+
+                        </button>
+
+                        <button
+                            class="btn btn-outline-primary suggestion">
+
+                            What is gravity?
+
+                        </button>
+
+                        <button
+                            class="btn btn-outline-warning suggestion">
+
+                            What is Python?
+
+                        </button>
+
+                        <button
+                            class="btn btn-outline-danger suggestion">
+
+                            35% of 400
+
+                        </button>
+
+                        <button
+                            class="btn btn-outline-info suggestion">
+
+                            What is photosynthesis?
+
+                        </button>
+
+                        <button
+                            class="btn btn-outline-secondary suggestion">
+
+                            Name three mammals
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Chat Window -->
+
+            <div
+                class="card shadow-lg rounded-4 mt-4">
+
+                <div
+                    class="card-body"
+
+                    id="chat-box"
+
+                    style="height:520px;
+                    overflow-y:auto;
+                    background:#eef6ff;">
+
+
+                    {% if chat_history %}
+
+                        {% for chat in chat_history %}
+
+
+
+                        <!-- USER -->
+
+                        <div class="d-flex justify-content-end mb-4">
+
+                            <div
+                                class="p-3 rounded-4 bg-primary text-white shadow"
+
+                                style="max-width:70%;">
+
+                                <div class="fw-bold mb-2">
+
+                                    👧 You
+
+                                </div>
+
+                                {{ chat.user }}
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- BOT -->
+
+                        <div class="d-flex justify-content-start mb-4">
+
+                            <div
+                                class="p-3 rounded-4 bg-white shadow border"
+
+                                style="max-width:75%;">
+
+                                <div class="fw-bold text-success">
+
+                                    🤖 KidZone Buddy
+
+                                </div>
+
+                                <hr>
+
+                                <div class="ai-answer">
+
+                                    {{ chat.bot|linebreaks }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        {% endfor %}
+
+                    {% else %}
+
+                    <div class="text-center py-5">
+
+                       <div style="font-size: 80px;">
+    🤖
+</div>
+                        <h3 class="mt-3">
+
+                            Hello Friend 👋
+
+                        </h3>
+
+                        <p class="text-muted">
+
+                            I'm KidZone Buddy.
+
+                            Ask me school questions
+                            or maths problems!
+
+                        </p>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Input Area -->
+
+            <div class="card shadow rounded-4 mt-4">
+
+                <div class="card-body">
+
+                    <form method="POST" id="chatForm">
+
+                        {% csrf_token %}
+
+                        <div class="input-group">
+
+                            <input
+
+                                type="text"
+
+                                id="message"
+
+                                name="message"
+
+                                class="form-control form-control-lg"
+
+                                placeholder="Type your question..."
+
+                                autocomplete="off"
+
+                                required>
+
+                            <button
+                                class="btn btn-success btn-lg">
+
+                                📤 Send
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Action Buttons -->
+
+            <div class="text-center mt-4">
+
+                <button
+                    class="btn btn-primary btn-lg me-2"
+
+                    onclick="startListening()">
+
+                    🎤 Voice
+
+                </button>
+
+                <button
+                    class="btn btn-warning btn-lg me-2"
+
+                    onclick="readLastAnswer()">
+
+                    🔊 Read
+
+                </button>
+
+                <button
+                    class="btn btn-info btn-lg me-2"
+
+                    onclick="clearInput()">
+
+                    🧹 Clear Text
+
+                </button>
+
+                <a
+    href="{% url 'clear_chat' %}"
+    class="btn btn-danger btn-lg">
+
+    🗑 Clear Chat
+
+</a>
+
+            </div>
+                        <!-- Footer Tip -->
+
+            <div class="text-center mt-5 mb-4">
+
+                <div class="alert alert-success rounded-4 shadow-sm">
+
+                    <h5>
+
+                        🌈 Learning Tip
+
+                    </h5>
+
+                    <p class="mb-0">
+
+                        Ask complete questions for better answers.
+                        Example:
+                        <strong>
+                            What is photosynthesis?
+                        </strong>
+                        or
+                        <strong>
+                            56 × 7
+                        </strong>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+#chat-box{
+
+    scroll-behavior:smooth;
+
+}
+
+#chat-box::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+#chat-box::-webkit-scrollbar-thumb{
+
+    background:#28a745;
+
+    border-radius:10px;
+
+}
+
+.suggestion{
+
+    transition:.3s;
+
+    border-radius:30px;
+
+}
+
+.suggestion:hover{
+
+    transform:scale(1.05);
+
+}
+
+.ai-answer{
+
+    line-height:1.7;
+
+    font-size:17px;
+
+}
+
+.card{
+
+    border:none;
+
+}
+
+#message:focus{
+
+    box-shadow:0 0 10px rgba(40,167,69,.4);
+
+}
+
+@media(max-width:768px){
+
+    #chat-box{
+
+        height:420px !important;
+
+    }
+
+    .btn-lg{
+
+        width:100%;
+
+        margin-bottom:10px;
+
+    }
+
+}
+
+</style>
+
+<script>
+
+// =====================================
+// Auto Scroll
+// =====================================
+
+const chatBox = document.getElementById("chat-box");
+
+if(chatBox){
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// =====================================
+// Suggested Questions
+// =====================================
+
+document.querySelectorAll(".suggestion").forEach(button => {
+
+    button.onclick = function(){
+
+        document.getElementById("message").value = this.innerText;
+        document.getElementById("message").focus();
+
+    }
+
+});
+
+// =====================================
+// Clear Input
+// =====================================
+
+function clearInput(){
+
+    document.getElementById("message").value = "";
+    document.getElementById("message").focus();
+
+}
+
+// =====================================
+// Read Last AI Answer
+// =====================================
+
+function readLastAnswer(){
+
+    let answers = document.querySelectorAll(".ai-answer");
+
+    if(answers.length === 0){
+
+        alert("No AI answer available.");
+        return;
+
+    }
+
+    speechSynthesis.cancel();
+
+    let speech = new SpeechSynthesisUtterance(
+        answers[answers.length-1].innerText
+    );
+
+    speech.rate = 0.95;
+    speech.pitch = 1;
+    speech.lang = "en-US";
+
+    speechSynthesis.speak(speech);
+
+}
+
+// =====================================
+// Voice Recognition
+// =====================================
+
+function startListening(){
+
+    if(!('webkitSpeechRecognition' in window)){
+
+        alert("Voice recognition is not supported in this browser.");
+        return;
+
+    }
+
+    let recognition = new webkitSpeechRecognition();
+
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.start();
+
+    recognition.onresult = function(event){
+
+        document.getElementById("message").value =
+        event.results[0][0].transcript;
+
+    };
+
+}
+
+// =====================================
+// Press Enter to Send
+// =====================================
+
+document.getElementById("message").addEventListener("keydown", function(e){
+
+    if(e.key === "Enter"){
+
+        e.preventDefault();
+        document.getElementById("chatForm").submit();
+
+    }
+
+});
+
+// =====================================
+// Button Animation
+// =====================================
+
+document.getElementById("chatForm").addEventListener("submit", function(){
+
+    let btn = this.querySelector("button");
+
+    btn.disabled = true;
+    btn.innerHTML = "🤖 Thinking...";
+
+});
+
+// =====================================
+// Bubble Animation
+// =====================================
+
+document.querySelectorAll(".bg-primary, .bg-white").forEach(function(item){
+
+    item.style.opacity = "0";
+    item.style.transform = "translateY(20px)";
+
+    setTimeout(function(){
+
+        item.style.transition = "all .4s ease";
+        item.style.opacity = "1";
+        item.style.transform = "translateY(0)";
+
+    },100);
+
+});
+
+</script>
+{% endblock %}

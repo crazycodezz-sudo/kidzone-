@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Quizzes</title>
+</head>
+
+<body>
+
+<h1>Available Quizzes</h1>
+
+<a href="/quizzes/create/">Create Quiz</a>
+
+|
+
+<a href="/quizzes/add-question/">Add Questions</a>
+
+<hr>
+
+{% for quiz in quizzes %}
+
+<h2>{{ quiz.title }}</h2>
+
+<a href="/quizzes/take/{{ quiz.id }}/">
+
+Take Quiz
+
+</a>
+
+<hr>
+
+{% empty %}
+
+<p>No quizzes available.</p>
+
+{% endfor %}
+
+</body>
+
+</html>

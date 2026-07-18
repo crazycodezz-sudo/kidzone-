@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Quiz Result</title>
+
+</head>
+
+<body>
+
+<h1>{{ quiz.title }}</h1>
+
+<h2>
+
+Score
+
+{{ score }} / {{ total }}
+
+</h2>
+
+<hr>
+
+{% for item in results %}
+
+<h3>{{ item.question }}</h3>
+
+<p>
+
+Your Answer:
+
+{{ item.student_answer }}
+
+</p>
+
+{% if item.correct %}
+
+<p style="color:green;">
+
+✔ Correct
+
+</p>
+
+{% else %}
+
+<p style="color:red;">
+
+✖ Wrong
+
+</p>
+
+<p>
+
+Correct Answer:
+
+<strong>
+
+{{ item.correct_answer }}
+
+</strong>
+
+</p>
+
+{% endif %}
+
+<hr>
+
+{% endfor %}
+
+<a href="/quizzes/">
+
+Back to Quizzes
+
+</a>
+
+</body>
+
+</html>
