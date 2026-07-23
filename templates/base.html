@@ -224,6 +224,54 @@ href="{% url 'register' %}">
 
 
 </nav>
+<!-- Accessibility Toolbar -->
+
+<div class="bg-light border-bottom py-2">
+
+    <div class="container d-flex justify-content-end gap-2">
+
+        <button
+            class="btn btn-sm btn-outline-success"
+            onclick="increaseFont()">
+
+            A+
+
+        </button>
+
+        <button
+            class="btn btn-sm btn-outline-success"
+            onclick="decreaseFont()">
+
+            A-
+
+        </button>
+        <button
+    class="btn btn-sm btn-outline-dark"
+    onclick="toggleDarkMode()">
+
+    🌙 Dark Mode
+
+</button>
+
+        <button
+            class="btn btn-sm btn-outline-primary"
+            onclick="readPage()">
+
+            🔊 Read Aloud
+
+        </button>
+
+        <button
+            class="btn btn-sm btn-outline-danger"
+            onclick="stopReading()">
+
+            ⏹ Stop
+
+        </button>
+
+    </div>
+
+</div>
 
 
 
@@ -311,6 +359,114 @@ Making learning interactive, accessible and enjoyable.
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
 
 </script>
+<script>
+
+let currentFont = 100;
+
+function increaseFont(){
+
+    currentFont += 10;
+
+    document.body.style.fontSize = currentFont + "%";
+
+}
+
+function decreaseFont(){
+
+    if(currentFont > 70){
+
+        currentFont -= 10;
+
+        document.body.style.fontSize = currentFont + "%";
+
+    }
+
+}
+
+function readPage(){
+
+    speechSynthesis.cancel();
+
+    let speech = new SpeechSynthesisUtterance(
+
+        document.querySelector("main").innerText
+
+    );
+
+    speech.rate = 1;
+
+    speech.pitch = 1;
+
+    speech.volume = 1;
+
+    speech.lang = "en-US";
+
+    speechSynthesis.speak(speech);
+
+}
+
+function stopReading(){
+
+    speechSynthesis.cancel();
+
+}
+let darkMode = false;
+
+function toggleDarkMode(){
+
+    darkMode = !darkMode;
+
+    if(darkMode){
+
+        document.body.style.backgroundColor = "#121212";
+        document.body.style.color = "white";
+
+        document.querySelector("nav").style.backgroundColor = "#000000";
+
+        document.querySelector("footer").style.backgroundColor = "#000000";
+
+        document.querySelectorAll(".card").forEach(function(card){
+
+            card.style.backgroundColor = "#1f1f1f";
+            card.style.color = "white";
+
+        });
+
+        document.querySelectorAll("a").forEach(function(link){
+
+            link.style.color = "#90CAF9";
+
+        });
+
+    }
+
+    else{
+
+        document.body.style.backgroundColor = "";
+        document.body.style.color = "";
+
+        document.querySelector("nav").style.backgroundColor = "";
+        document.querySelector("footer").style.backgroundColor = "";
+
+        document.querySelectorAll(".card").forEach(function(card){
+
+            card.style.backgroundColor = "";
+            card.style.color = "";
+
+        });
+
+        document.querySelectorAll("a").forEach(function(link){
+
+            link.style.color = "";
+
+        });
+
+    }
+
+}
+
+</script>
+
 
 
 </body>
